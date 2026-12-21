@@ -1,0 +1,7 @@
+/target
+/dashboard/node_modules
+/dashboard/dist
+/benchmarks/results/*.json
+*.db
+*.db-wal
+*.db-shm

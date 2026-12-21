@@ -1,0 +1,20 @@
+[package]
+name = "vram-engine"
+description = "V-RAM core memory engine: orchestrates platform adapters, policy, prediction, tiers and health."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+vram-types.workspace = true
+vram-policy.workspace = true
+vram-prediction.workspace = true
+vram-tiers.workspace = true
+vram-compression.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true

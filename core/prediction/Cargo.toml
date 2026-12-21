@@ -1,0 +1,13 @@
+[package]
+name = "vram-prediction"
+description = "Statistical (non-ML) memory demand forecasting for V-RAM with accuracy tracking against a naive baseline."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+serde.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true

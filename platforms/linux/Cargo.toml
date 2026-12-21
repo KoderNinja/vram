@@ -1,0 +1,17 @@
+[package]
+name = "vram-platform-linux"
+description = "Read-only Linux adapter for V-RAM: /proc/meminfo, PSI, swap, vmstat, zram and zswap."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+vram-types.workspace = true
+serde.workspace = true
+libc.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+proptest.workspace = true

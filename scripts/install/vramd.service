@@ -1,0 +1,27 @@
+# Example systemd *user* unit for vramd. V-RAM never installs this itself.
+#
+#   install -Dm644 scripts/install/vramd.service ~/.config/systemd/user/vramd.service
+#   install -Dm755 target/release/vramd ~/.local/bin/vramd
+#   systemctl --user daemon-reload && systemctl --user enable --now vramd
+#
+# Rollback:
+#   systemctl --user disable --now vramd && rm ~/.config/systemd/user/vramd.service
+[Unit]
+Description=V-RAM memory monitoring daemon (unprivileged)
+Documentation=https://github.com/vram-project/vram
+
+[Service]
+Type=notify
+ExecStart=%h/.local/bin/vramd run
+Restart=on-failure
+RestartSec=5
+WatchdogSec=30
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ReadWritePaths=%h/.local/share/vram %h/.config/vram
+MemoryMax=128M
+CPUQuota=20%
+
+[Install]
+WantedBy=default.target

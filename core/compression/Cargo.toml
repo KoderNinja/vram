@@ -1,0 +1,24 @@
+[package]
+name = "vram-compression"
+description = "V-RAM userspace compression engine: LZ4/Zstd codecs, integrity checking, adaptive selection, budgeted compressed store, benchmarks."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+serde.workspace = true
+thiserror.workspace = true
+lz4_flex.workspace = true
+zstd.workspace = true
+crc32fast.workspace = true
+libc.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+criterion.workspace = true
+serde_json.workspace = true
+
+[[bench]]
+name = "codecs"
+harness = false

@@ -1,0 +1,18 @@
+[package]
+name = "vram-bench"
+description = "Reproducible V-RAM benchmark runner: compression, accounting overhead, allocation throughput."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+vram-compression.workspace = true
+vram-types.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+clap.workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
+vram-platform-linux.workspace = true
