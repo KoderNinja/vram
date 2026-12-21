@@ -8,7 +8,7 @@
 #   systemctl --user disable --now vramd && rm ~/.config/systemd/user/vramd.service
 [Unit]
 Description=V-RAM memory monitoring daemon (unprivileged)
-Documentation=https://github.com/vram-project/vram
+Documentation=https://github.com/KoderNinja/vram
 
 [Service]
 Type=notify

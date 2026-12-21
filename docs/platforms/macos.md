@@ -1,6 +1,6 @@
 # macOS
 
-**Status: monitoring adapter implemented (Phase 7), pending verification on real hardware.** The code type-checks and passes clippy for `aarch64-apple-darwin`, and the counter-to-model mapping is unit-tested on every platform. The live tests (`platforms/macos/tests/live.rs`) only run on a Mac; see DEVELOPMENT_STATUS.md for whether they have been run.
+**Status: monitoring adapter implemented (Phase 7) and verified on an Apple Silicon MacBook Air (macOS 27.2.1): all workspace tests pass, including the live tests in `platforms/macos/tests/live.rs`.**
 
 ## Data sources (all public, read-only, no root)
 

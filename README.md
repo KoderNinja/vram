@@ -85,7 +85,7 @@ preferred_algorithm = "adaptive"   # lz4 | zstd | adaptive
 
 ## Current limitations
 
-See [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md). In short: Linux and macOS only (macOS pending verification on real hardware); advisory optimization; no automated zram/swap changes; Tauri desktop shell not yet built (the dashboard runs in a browser, served by the daemon); no side-by-side system benchmarks yet.
+See [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md). In short: Linux and macOS only; advisory optimization; no automated zram/swap changes; Tauri desktop shell not yet built (the dashboard runs in a browser, served by the daemon); no side-by-side system benchmarks yet.
 
 ## Benchmarks
 

@@ -30,7 +30,7 @@ _Last updated: 2026-12-21 · version 0.1.0 · milestone 1 (Linux foundation) + m
 - `vram-tiers`: four-tier report.
 - `vram-telemetry`: SQLite history/events/kv with retention and schema versioning.
 - `vram-engine`: `MemoryCore`, sampling, rates, CPU accounting, health tracking.
-- `vram-platform-macos`: `host_statistics64` + `sysctl` adapter (memory, compressor, swap, OS pressure level), capability report. Mapping unit-tested on all platforms; whole workspace type-checks and is clippy-clean for `aarch64-apple-darwin`. **Live tests on a real Mac: not run yet.**
+- `vram-platform-macos`: `host_statistics64` + `sysctl` adapter (memory, compressor, swap, OS pressure level), capability report. Mapping unit-tested on all platforms; whole workspace type-checks and is clippy-clean for `aarch64-apple-darwin`. **Verified on a real Mac (2026-12-21): MacBook Air, Apple Silicon, macOS 27.2.1, rustc 1.100.1. 90 tests passed including 4 live tests. hw.memsize, swap totals, swap-in/out counters and the 16 KiB page size matched sysctl/vm_stat exactly; compressor pages were within 0.7 % (reads taken seconds apart).**
 - `vramd`: config, auth, API, sampler, lifecycle, CLI (`run`, `snapshot`, `capabilities`, `check-config`, `token`, `zram-plan`).
 - `vram-bench`: benchmark runner.
 - Dashboard (React 19, TypeScript, Vite 8, Recharts 2): Overview, Memory Analytics, Compression, Memory Tiers, Optimization, Prediction, Performance Benchmarks, Platform Capabilities, Settings, Diagnostics.
@@ -51,7 +51,6 @@ _Last updated: 2026-12-21 · version 0.1.0 · milestone 1 (Linux foundation) + m
 
 ## Known issues
 - CI workflow has not run yet (no remote repository). Windows/macOS CI jobs are written but unverified.
-- macOS adapter has not run on real hardware yet; `platforms/macos/tests/live.rs` cross-checks it against `sysctl` and `vm_stat` once it does.
 - Tauri was not built: the dashboard runs in a browser, served by `vramd` or the Vite dev server.
 - The development VM had no swap or zram, so zram/swap code paths were verified with fixture trees, not a live zram device.
 - Puppeteer full-page screenshots catch Recharts mid-resize; the dashboard itself renders correctly.

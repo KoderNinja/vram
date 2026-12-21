@@ -10,7 +10,7 @@ Phases are built in dependency order; later phases do not start while earlier on
 | 4. Intelligence | Deterministic policies, hysteresis, anti-thrashing, EMA/trend prediction **done**; memory classification; working-set estimates; VM-based system benchmarks to validate policies | In progress |
 | 5. Dashboard | React/TS/Recharts web dashboard **done**; Tauri desktop shell; live push (SSE) instead of polling | In progress |
 | 6. Windows | Native adapter (GlobalMemoryStatusEx, PDH counters), capability detection, CI tests | Not started |
-| 7. macOS | Native adapter (host_statistics64, vm.swapusage, memory pressure level), capability detection **done**; verification on real hardware | In progress |
+| 7. macOS | Native adapter (host_statistics64, vm.swapusage, memory pressure level), capability detection, verification on Apple Silicon | **Done** (monitoring/advisory) |
 | 8. Distributed research | Node registry, mTLS, quotas, scheduling, remote caching experiments | Not started (by design) |
 | 9. Release | Security audit, installers, signed releases, packaging | Not started |
 
