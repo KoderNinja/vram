@@ -9,6 +9,7 @@ members = [
     "core/telemetry",
     "core/memory-engine",
     "platforms/linux",
+    "platforms/macos",
     "daemon",
     "benchmarks",
 ]
@@ -29,6 +30,7 @@ vram-tiers = { path = "core/memory-tiers" }
 vram-telemetry = { path = "core/telemetry" }
 vram-engine = { path = "core/memory-engine" }
 vram-platform-linux = { path = "platforms/linux" }
+vram-platform-macos = { path = "platforms/macos" }
 
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"

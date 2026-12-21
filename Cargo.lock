@@ -1566,6 +1566,7 @@ dependencies = [
  "serde_json",
  "vram-compression",
  "vram-platform-linux",
+ "vram-platform-macos",
  "vram-types",
 ]
 
@@ -1608,6 +1609,14 @@ dependencies = [
  "serde",
  "tempfile",
  "tracing",
+ "vram-types",
+]
+
+[[package]]
+name = "vram-platform-macos"
+version = "0.1.0"
+dependencies = [
+ "libc",
  "vram-types",
 ]
 
@@ -1680,6 +1689,7 @@ dependencies = [
  "vram-compression",
  "vram-engine",
  "vram-platform-linux",
+ "vram-platform-macos",
  "vram-policy",
  "vram-prediction",
  "vram-telemetry",

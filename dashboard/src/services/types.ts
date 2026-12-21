@@ -48,7 +48,7 @@ export interface MemoryResponse {
 export interface PsiLine { avg10: number; avg60: number; avg300: number; total_us: number }
 export type PressureLevel = "none" | "low" | "medium" | "high" | "critical";
 export interface PressureView {
-  stats: { some: Metric<PsiLine>; full: Metric<PsiLine> };
+  stats: { some: Metric<PsiLine>; full: Metric<PsiLine>; os_level?: Metric<PressureLevel> };
   raw_level: PressureLevel;
   level: PressureLevel;
   thrashing: boolean;

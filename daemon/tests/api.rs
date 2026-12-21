@@ -1,5 +1,5 @@
 //! API integration + security tests against the real Linux adapter.
-#![cfg(target_os = "linux")]
+#![cfg(any(target_os = "linux", target_os = "macos"))]
 
 use axum::body::Body;
 use axum::http::{Request, StatusCode};
@@ -134,6 +134,7 @@ async fn rejects_unauthenticated_and_bad_hosts() {
     );
 }
 
+#[cfg(target_os = "linux")]
 #[tokio::test]
 async fn memory_matches_proc_meminfo() {
     let d = tempfile::tempdir().unwrap();
@@ -329,6 +330,7 @@ async fn policy_config_and_optimization_persist() {
     assert!(ev["events"].as_array().unwrap().len() >= 4);
 }
 
+#[cfg(target_os = "linux")]
 #[tokio::test]
 async fn zram_plan_is_read_only() {
     let d = tempfile::tempdir().unwrap();

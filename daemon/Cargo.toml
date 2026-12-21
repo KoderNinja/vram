@@ -39,6 +39,9 @@ libc.workspace = true
 [target.'cfg(target_os = "linux")'.dependencies]
 vram-platform-linux.workspace = true
 
+[target.'cfg(target_os = "macos")'.dependencies]
+vram-platform-macos.workspace = true
+
 [dev-dependencies]
 tempfile.workspace = true
 tower = { workspace = true, features = ["util"] }

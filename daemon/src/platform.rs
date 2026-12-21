@@ -7,7 +7,12 @@ pub fn native_adapter() -> Arc<dyn PlatformAdapter> {
     Arc::new(vram_platform_linux::LinuxAdapter::default())
 }
 
-#[cfg(not(target_os = "linux"))]
+#[cfg(target_os = "macos")]
+pub fn native_adapter() -> Arc<dyn PlatformAdapter> {
+    Arc::new(vram_platform_macos::MacosAdapter)
+}
+
+#[cfg(not(any(target_os = "linux", target_os = "macos")))]
 pub fn native_adapter() -> Arc<dyn PlatformAdapter> {
     Arc::new(UnsupportedAdapter)
 }

@@ -76,6 +76,7 @@ impl PlatformAdapter for Scripted {
                     "t",
                 ),
                 full: Metric::unavailable("test"),
+                os_level: Metric::unavailable("test"),
             },
             swap_devices: Metric::measured(vec![], "t"),
             compressed_devices: Metric::measured(vec![], "t"),

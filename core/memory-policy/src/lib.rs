@@ -14,6 +14,9 @@ pub struct PolicyInput {
     pub now_s: u64,
     pub psi_some_avg10: Option<f64>,
     pub psi_full_avg10: Option<f64>,
+    /// Discrete pressure level reported by the OS (macOS), if any.
+    #[serde(default)]
+    pub os_level: Option<PressureLevel>,
     /// MemAvailable / MemTotal.
     pub available_fraction: Option<f64>,
     pub swap_in_bytes_per_s: Option<f64>,
@@ -101,11 +104,11 @@ pub fn classify(input: &PolicyInput, high_psi: f64) -> PressureLevel {
             L::None
         }
     });
-    match (psi_level, avail_level) {
-        (Some(a), Some(b)) => a.max(b),
-        (Some(a), None) | (None, Some(a)) => a,
-        (None, None) => L::None,
-    }
+    [psi_level, avail_level, input.os_level]
+        .into_iter()
+        .flatten()
+        .max()
+        .unwrap_or(L::None)
 }
 
 /// Hysteresis: escalate after `escalate_after` consecutive higher samples;
@@ -336,6 +339,18 @@ mod tests {
         i.psi_full_avg10 = Some(15.0);
         assert_eq!(classify(&i, 10.0), Critical);
         assert_eq!(classify(&PolicyInput::default(), 10.0), None);
+    }
+
+    #[test]
+    fn os_level_is_respected() {
+        let mut i = PolicyInput {
+            os_level: Some(High),
+            available_fraction: Some(0.9),
+            ..Default::default()
+        };
+        assert_eq!(classify(&i, 10.0), High);
+        i.os_level = Some(None);
+        assert_eq!(classify(&i, 10.0), None);
     }
 
     #[test]

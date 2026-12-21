@@ -411,6 +411,7 @@ async fn events(
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
+#[cfg_attr(not(target_os = "linux"), allow(dead_code))]
 struct PlanQuery {
     fraction: Option<f64>,
     algorithm: Option<String>,

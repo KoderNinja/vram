@@ -142,6 +142,7 @@ fn now_ms() -> u64 {
 }
 
 const MI: &str = "/proc/meminfo";
+const LINUX_OS_LEVEL: &str = "Linux reports PSI percentages instead of a discrete level";
 
 impl PlatformAdapter for LinuxAdapter {
     fn platform(&self) -> &'static str {
@@ -187,10 +188,12 @@ impl PlatformAdapter for LinuxAdapter {
                         Some(f) => Metric::measured(f, "/proc/pressure/memory:full"),
                         None => Metric::unavailable("kernel does not report PSI full for memory"),
                     },
+                    os_level: Metric::unavailable(LINUX_OS_LEVEL),
                 },
                 Err(e) => PressureStats {
                     some: Metric::unavailable(e.to_string()),
                     full: Metric::unavailable(e.to_string()),
+                    os_level: Metric::unavailable(LINUX_OS_LEVEL),
                 },
             },
             Err(e) => {
@@ -200,6 +203,7 @@ impl PlatformAdapter for LinuxAdapter {
                 PressureStats {
                     some: Metric::unavailable(r.clone()),
                     full: Metric::unavailable(r),
+                    os_level: Metric::unavailable(LINUX_OS_LEVEL),
                 }
             }
         };

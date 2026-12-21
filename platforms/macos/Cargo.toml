@@ -1,0 +1,11 @@
+[package]
+name = "vram-platform-macos"
+description = "Read-only macOS adapter for V-RAM: host_statistics64, vm.swapusage, memory pressure level, compressor stats."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+vram-types.workspace = true
+libc.workspace = true

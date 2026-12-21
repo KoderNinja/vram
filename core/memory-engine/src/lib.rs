@@ -247,6 +247,7 @@ impl Engine {
             now_s: self.started.elapsed().as_secs(),
             psi_some_avg10: snap.pressure.some.get().map(|p| p.avg10),
             psi_full_avg10: snap.pressure.full.get().map(|p| p.avg10),
+            os_level: snap.pressure.os_level.get(),
             available_fraction: avail_frac,
             swap_in_bytes_per_s: rates.and_then(|r| r.swap_in_bytes_per_s),
             swap_out_bytes_per_s: rates.and_then(|r| r.swap_out_bytes_per_s),

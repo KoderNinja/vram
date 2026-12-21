@@ -60,14 +60,21 @@ jobs:
       - run: npm test
       - run: npm run build
 
-  # Windows and macOS adapters are not implemented. These jobs only check that
-  # the platform-neutral workspace compiles and its portable tests pass.
-  portable:
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [windows-latest, macos-latest]
-    runs-on: ${{ matrix.os }}
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings -A clippy::field_reassign_with_default
+      - run: cargo test --workspace --locked
+
+  # The Windows adapter is not implemented. This job only checks that the
+  # platform-neutral crates compile and their tests pass.
+  windows:
+    runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable

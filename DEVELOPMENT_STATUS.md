@@ -1,6 +1,6 @@
 # Development status
 
-_Last updated: 2026-12-21 · version 0.1.0 · first milestone (Linux foundation)_
+_Last updated: 2026-12-21 · version 0.1.0 · milestone 1 (Linux foundation) + macOS adapter_
 
 ## Definition of done for the first milestone
 
@@ -17,7 +17,7 @@ _Last updated: 2026-12-21 · version 0.1.0 · first milestone (Linux foundation)
 | 9 | API exposes actual telemetry | ✅ | 18 endpoints, token auth, Host guard; security tests |
 | 10 | Dashboard displays real backend information | ✅ | 10 pages, verified against a live daemon under a real 9.6 GB allocation workload (screenshots in `docs/screenshots/`) |
 | 11 | Unsupported features clearly labelled | ✅ | Provenance badges, capability report, "Unavailable" never shown as 0 |
-| 12 | Automated tests pass | ✅ | 82 Rust tests + 3 dashboard tests, 0 failures (local run, 2026-12-21) |
+| 12 | Automated tests pass | ✅ | 89 Rust tests + 3 dashboard tests, 0 failures on Linux (local run, 2026-12-21) |
 
 ## Components
 
@@ -30,6 +30,7 @@ _Last updated: 2026-12-21 · version 0.1.0 · first milestone (Linux foundation)
 - `vram-tiers`: four-tier report.
 - `vram-telemetry`: SQLite history/events/kv with retention and schema versioning.
 - `vram-engine`: `MemoryCore`, sampling, rates, CPU accounting, health tracking.
+- `vram-platform-macos`: `host_statistics64` + `sysctl` adapter (memory, compressor, swap, OS pressure level), capability report. Mapping unit-tested on all platforms; whole workspace type-checks and is clippy-clean for `aarch64-apple-darwin`. **Live tests on a real Mac: not run yet.**
 - `vramd`: config, auth, API, sampler, lifecycle, CLI (`run`, `snapshot`, `capabilities`, `check-config`, `token`, `zram-plan`).
 - `vram-bench`: benchmark runner.
 - Dashboard (React 19, TypeScript, Vite 8, Recharts 2): Overview, Memory Analytics, Compression, Memory Tiers, Optimization, Prediction, Performance Benchmarks, Platform Capabilities, Settings, Diagnostics.
@@ -43,13 +44,14 @@ _Last updated: 2026-12-21 · version 0.1.0 · first milestone (Linux foundation)
 - Per-device storage I/O stats, cgroup v2 pressure.
 
 ### Not implemented
-- Windows adapter, macOS adapter (builds report `not_implemented`).
+- Windows adapter (builds report `not_implemented`).
 - Distributed subsystem (Phase 8).
 - Deduplication, memory classification, ML prediction.
 - Installers, signed releases.
 
 ## Known issues
 - CI workflow has not run yet (no remote repository). Windows/macOS CI jobs are written but unverified.
+- macOS adapter has not run on real hardware yet; `platforms/macos/tests/live.rs` cross-checks it against `sysctl` and `vm_stat` once it does.
 - Tauri was not built: the dashboard runs in a browser, served by `vramd` or the Vite dev server.
 - The development VM had no swap or zram, so zram/swap code paths were verified with fixture trees, not a live zram device.
 - Puppeteer full-page screenshots catch Recharts mid-resize; the dashboard itself renders correctly.
@@ -58,10 +60,11 @@ _Last updated: 2026-12-21 · version 0.1.0 · first milestone (Linux foundation)
 ## Test results (2026-12-21, Ubuntu 24.04, kernel 6.18, rustc 1.97, Node 22)
 
 ```
-cargo test --workspace --locked      82 passed, 0 failed
+cargo test --workspace --locked      89 passed, 0 failed (Linux)
 npm test (vitest)                     3 passed, 0 failed
 cargo clippy --all-targets -D warnings  clean
 cargo audit / npm audit               no vulnerabilities
+cargo clippy --target aarch64-apple-darwin  clean (type-check only)
 ```
 
 ## Next milestones

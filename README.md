@@ -2,7 +2,7 @@
 
 **V-RAM** is an open-source memory monitoring and optimization platform. It measures what your operating system's memory is really doing (physical RAM, compressed RAM, swap, memory pressure), classifies pressure with stable deterministic policies, forecasts short-term demand, benchmarks compression on your hardware, and tells you, with evidence, when compressed or storage-backed memory would help.
 
-> **Status: early development (v0.1, Linux first).** See [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md) for exactly what works today.
+> **Status: early development (v0.1). Linux and macOS monitoring.** See [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md) for exactly what works today.
 
 ![Overview](docs/screenshots/01-overview.png)
 
@@ -24,7 +24,7 @@
 - It does not replace or patch the kernel memory manager, and does not disable any OS protection.
 - It does not read other processes' memory. Logs and the API contain aggregate numbers only.
 - In this release it **does not change system configuration**. Optimization is advisory: V-RAM recommends, and can print a reviewable zram plan with rollback steps (`vramd zram-plan`), but a human applies it.
-- Windows, macOS and the distributed tier are not implemented yet (they report "Not implemented" instead of fake data).
+- Windows and the distributed tier are not implemented yet (they report "Not implemented" instead of fake data). macOS support is monitoring and advisory only.
 
 ## How it differs from ordinary swap
 
@@ -37,11 +37,11 @@ Swap is a mechanism: the kernel moves cold pages to a device. V-RAM is a control
 | Linux ≥ 4.20 (PSI) | Yes | Yes (PSI) | zram / zswap monitoring | Plan only (manual, opt-in) |
 | Linux < 4.20 | Yes | Availability-based fallback | Yes | Plan only |
 | Windows | Not implemented | — | — | — |
-| macOS | Not implemented | — | — | — |
+| macOS (Apple Silicon / Intel) | Yes (host_statistics64, sysctl) | OS pressure level | Compressor monitoring | Not possible (macOS manages it) |
 
-## Quick start (Linux)
+## Quick start (Linux or macOS)
 
-Requirements: Rust ≥ 1.80, a C compiler (for zstd), Node.js ≥ 20 for the dashboard.
+Requirements: Rust ≥ 1.80, a C compiler (for zstd; on macOS `xcode-select --install`), Node.js ≥ 20 for the dashboard.
 
 ```bash
 cargo build --release
@@ -85,7 +85,7 @@ preferred_algorithm = "adaptive"   # lz4 | zstd | adaptive
 
 ## Current limitations
 
-See [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md). In short: Linux only; advisory optimization; no automated zram/swap changes; Tauri desktop shell not yet built (the dashboard runs in a browser, served by the daemon); no side-by-side system benchmarks yet.
+See [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md). In short: Linux and macOS only (macOS pending verification on real hardware); advisory optimization; no automated zram/swap changes; Tauri desktop shell not yet built (the dashboard runs in a browser, served by the daemon); no side-by-side system benchmarks yet.
 
 ## Benchmarks
 

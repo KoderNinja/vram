@@ -44,7 +44,7 @@ export default function Analytics() {
         <Card title="Memory utilization (measured)">
           <TimeChart data={d} yFmt={bytes} series={[{ key: "used", name: "RAM used", color: "var(--c1)" }, { key: "available", name: "Available", color: "var(--c2)" }]} />
         </Card>
-        <Card title="Memory pressure (PSI avg10, %)">
+        <Card title="Memory pressure (PSI avg10, %; Linux only)">
           <TimeChart data={d} yFmt={(v) => v.toFixed(1) + "%"} series={[{ key: "psi_some", name: "some", color: "var(--c3)" }, { key: "psi_full", name: "full", color: "var(--c4)" }]} />
         </Card>
         <Card title="Swap activity (derived from /proc/vmstat)">

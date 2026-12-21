@@ -1,5 +1,5 @@
 //! End-to-end: start the real binary, query it over TCP, stop it with SIGTERM.
-#![cfg(target_os = "linux")]
+#![cfg(any(target_os = "linux", target_os = "macos"))]
 
 use std::io::{Read, Write};
 use std::net::TcpStream;

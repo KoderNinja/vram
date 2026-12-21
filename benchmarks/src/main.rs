@@ -60,22 +60,33 @@ struct Report {
     allocation: AllocBench,
 }
 
+#[cfg(target_os = "linux")]
+fn native() -> Option<Box<dyn vram_types::PlatformAdapter>> {
+    Some(Box::new(vram_platform_linux::LinuxAdapter::default()))
+}
+#[cfg(target_os = "macos")]
+fn native() -> Option<Box<dyn vram_types::PlatformAdapter>> {
+    Some(Box::new(vram_platform_macos::MacosAdapter))
+}
+#[cfg(not(any(target_os = "linux", target_os = "macos")))]
+fn native() -> Option<Box<dyn vram_types::PlatformAdapter>> {
+    None
+}
+
 fn environment() -> Environment {
-    #[cfg(target_os = "linux")]
-    let (kernel, cpu, ram, swap) = {
-        use vram_types::PlatformAdapter;
-        let a = vram_platform_linux::LinuxAdapter::default();
-        let h = a.host_info();
-        let s = a.snapshot().ok();
-        (
-            h.kernel,
-            h.cpu_model,
-            s.as_ref().and_then(|s| s.memory.total_physical.get()),
-            s.as_ref().and_then(|s| s.memory.swap_total.get()),
-        )
+    let (kernel, cpu, ram, swap) = match native() {
+        Some(a) => {
+            let h = a.host_info();
+            let s = a.snapshot().ok();
+            (
+                h.kernel,
+                h.cpu_model,
+                s.as_ref().and_then(|s| s.memory.total_physical.get()),
+                s.as_ref().and_then(|s| s.memory.swap_total.get()),
+            )
+        }
+        None => (None, None, None, None),
     };
-    #[cfg(not(target_os = "linux"))]
-    let (kernel, cpu, ram, swap) = (None, None, None, None);
     let rustc = std::process::Command::new("rustc")
         .arg("--version")
         .output()
@@ -96,10 +107,8 @@ fn environment() -> Environment {
     }
 }
 
-#[cfg(target_os = "linux")]
 fn accounting_overhead(iterations: usize) -> Option<LatencyBench> {
-    use vram_types::PlatformAdapter;
-    let a = vram_platform_linux::LinuxAdapter::default();
+    let a = native()?;
     let mut v = Vec::with_capacity(iterations);
     for _ in 0..iterations {
         let t = Instant::now();
@@ -107,14 +116,10 @@ fn accounting_overhead(iterations: usize) -> Option<LatencyBench> {
         v.push(t.elapsed().as_nanos() as f64);
     }
     Some(LatencyBench {
-        name: "LinuxAdapter::snapshot (one full sample)".into(),
+        name: format!("{} adapter snapshot (one full sample)", a.platform()),
         iterations,
         latency_ns: Percentiles::from_samples(&mut v),
     })
-}
-#[cfg(not(target_os = "linux"))]
-fn accounting_overhead(_: usize) -> Option<LatencyBench> {
-    None
 }
 
 fn allocation(bytes: usize, runs: usize) -> AllocBench {

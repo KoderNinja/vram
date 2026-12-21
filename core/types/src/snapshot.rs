@@ -47,6 +47,14 @@ pub struct PressureStats {
     pub some: Metric<PsiLine>,
     /// All non-idle tasks stalled on memory simultaneously.
     pub full: Metric<PsiLine>,
+    /// Pressure level reported directly by the OS (e.g. macOS
+    /// `kern.memorystatus_vm_pressure_level`). Linux reports PSI instead.
+    #[serde(default = "default_os_level")]
+    pub os_level: Metric<PressureLevel>,
+}
+
+fn default_os_level() -> Metric<PressureLevel> {
+    Metric::unavailable("not reported by this platform")
 }
 
 /// A configured swap area (file, partition, or zram device).

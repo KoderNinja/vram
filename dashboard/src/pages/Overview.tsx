@@ -20,6 +20,7 @@ export default function Overview() {
   const swapUsed = metricValue(m.swap_used);
   const some = metricValue(pr.data?.stats.some);
   const full = metricValue(pr.data?.stats.full);
+  const osLevel = metricValue(pr.data?.stats.os_level ?? null);
 
   // Distribution bar: RAM used vs free, plus compressed RAM cost and storage-backed use.
   const segs = total
@@ -39,9 +40,15 @@ export default function Overview() {
         <Stat label="Compressed memory (stored)" m={t1?.stored_bytes} fmt={bytes} hint={t1?.present ? `costs ${bytes(compCost)} of RAM` : "No zram or zswap active"} />
         <Stat label="Storage-backed (swap used)" m={m.swap_used} fmt={bytes} hint="Disk swap is far slower than RAM" />
         <div className="stat">
-          <div className="stat-head"><span className="stat-label">Memory pressure</span><span className="badge badge-measured">PSI</span></div>
+          <div className="stat-head"><span className="stat-label">Memory pressure</span><span className="badge badge-measured">{some ? "PSI" : osLevel ? "OS level" : "derived"}</span></div>
           <div className="stat-value"><LevelPill level={pr.data?.level} /></div>
-          <div className="stat-hint">some {some ? some.avg10.toFixed(2) + "%" : UNAVAILABLE} · full {full ? full.avg10.toFixed(2) + "%" : UNAVAILABLE} (10 s)</div>
+          <div className="stat-hint">
+            {some
+              ? `some ${some.avg10.toFixed(2)}% · full ${full ? full.avg10.toFixed(2) + "%" : UNAVAILABLE} (10 s)`
+              : osLevel
+                ? `OS reports: ${osLevel === "none" ? "normal" : osLevel === "high" ? "warning" : osLevel}`
+                : "PSI unavailable; based on available memory"}
+          </div>
         </div>
         <PlainStat label="V-RAM CPU usage" value={pct(mem.data.vram_cpu_fraction, 2)} kind={mem.data.vram_cpu_fraction === null ? "unavailable" : "measured"} hint="Share of one core used by vramd" />
         <Stat label="Compression ratio" m={t1?.compression_ratio} fmt={ratio} hint="orig / RAM used, incl. allocator overhead" />
